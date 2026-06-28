@@ -12,17 +12,22 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script type="module">
-  import {
+ import {
   FilesetResolver,
   ImageSegmenter
-} from https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs";
 
 segmenterLoadPromise = FilesetResolver.forVisionTasks(
-  https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm
-)
-    ).then((vision) => ImageSegmenter.createFromOptions(vision, {
-      baseOptions: {
-        modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
+).then((vision) => ImageSegmenter.createFromOptions(vision, {
+  baseOptions: {
+    modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+    delegate: "CPU"
+  },
+  runningMode: "IMAGE",
+  outputCategoryMask: true,
+  outputConfidenceMasks: false
+}))
         delegate: "CPU"
       },
       runningMode: "IMAGE",
